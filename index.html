@@ -1689,6 +1689,18 @@ function mediaSlot(m){
   return w;
 }
 
+/* Build a responsive CSS background-image value from optimised hero files in media/.
+   Returns an image-set() with WebP + JPEG fallback when the browser supports it,
+   otherwise a plain url() pointing at the JPEG. */
+function heroPhoto(base, widths){
+  const w = window.innerWidth * (window.devicePixelRatio || 1);
+  const best = widths.reduce((a,b) => Math.abs(b-w) < Math.abs(a-w) ? b : a);
+  if(CSS.supports && CSS.supports("background-image","image-set(url('x') type('image/webp'))")){
+    return "image-set(url('media/"+base+"-"+best+".webp') type('image/webp'), url('media/"+base+"-"+best+".jpg') type('image/jpeg'))";
+  }
+  return "url('media/"+base+"-"+best+".jpg')";
+}
+
 /* ---- list views ---- */
 function openView(kind, arg){
   document.body.classList.remove("panel-open", "inhabitants-page", "senses-page", "index-page");
@@ -1703,7 +1715,8 @@ function openView(kind, arg){
     const dict = isInh ? T.inhabitants : T.senses;
     if (isInh) {
       const hero = el("div","hero-container");
-      hero.style.backgroundImage = "url('Dogs and Buildings/Dog.jpeg')";
+      hero.style.backgroundImage = heroPhoto("hero-inhabitants-cat-window",[1600,2560]);
+      hero.style.backgroundPosition = "center 35%";
       const txt = el("div","hero-text");
       const txtInner = el("div","hero-text-inner");
       txtInner.appendChild(el("h2",null, L()==="ka"?"მობინადრეები":"Inhabitants"));
@@ -1712,7 +1725,8 @@ function openView(kind, arg){
       v.appendChild(hero);
     } else {
       const hero = el("div","hero-container");
-      hero.style.backgroundImage = "url('Dogs and Buildings/2022-07-06 13.03.43-1.jpeg')";
+      hero.style.backgroundImage = heroPhoto("hero-senses-tower-blocks",[1512]);
+      hero.style.backgroundPosition = "center 75%";
       const txt = el("div","hero-text");
       const txtInner = el("div","hero-text-inner");
       txtInner.appendChild(el("h2",null, L()==="ka"?"გრძნობები":"Senses"));
@@ -1764,7 +1778,8 @@ function openView(kind, arg){
 
   if(kind==="index"){
     const hero = el("div","hero-container");
-    hero.style.backgroundImage = "url('Dogs and Buildings/2022-07-12 17.30.29-1.jpeg')";
+    hero.style.backgroundImage = heroPhoto("hero-index-pergola-facade",[1600,2560]);
+    hero.style.backgroundPosition = "center 55%";
     const txt = el("div","hero-text");
     const txtInner = el("div","hero-text-inner");
     txtInner.appendChild(el("h2",null,L()==="ka"?"ინდექსი":"Index"));

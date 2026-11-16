@@ -1,3 +1,34 @@
+# Hero photographs (Inhabitants, Senses, Index pages)
+
+`media/hero-*` holds the optimised hero photographs used as full-screen
+`background-image` on the Inhabitants, Senses and Index list-view pages
+(`heroPhoto()` + `.hero-container` in `index.html`).
+
+- `hero-inhabitants-cat-window-{1600,2560}.{webp,jpg}` — Inhabitants page hero.
+  A tabby cat sitting on a barred windowsill of a Soviet apartment building,
+  the wall densely covered in climbing ivy. No human faces, no house numbers,
+  no number plates visible. Source: `building/Inhabitants.jpeg` (Display P3,
+  4032×3024, kept on disk only — the whole `building/` folder is in `.gitignore`).
+- `hero-senses-tower-blocks-1512.{webp,jpg}` — Senses page hero. Three Soviet
+  tower blocks silhouetted against a grainy dusk sky. No faces, no house numbers,
+  no number plates visible. Source is only 1512 px wide, so a single size is
+  produced at its native width. Source: `building/senses.jpg` (no embedded ICC
+  profile, 1512×1002).
+- `hero-index-pergola-facade-{1600,2560}.{webp,jpg}` — Index page hero. Looking
+  up at a Soviet apartment building through a courtyard grapevine pergola. No
+  faces, no house numbers, no number plates visible. Source:
+  `building/index.jpeg` (Display P3, 4032×2268).
+
+All outputs are uncropped (the hero crops via CSS `background-size:cover` and
+per-page `background-position`), colour-managed to sRGB, all EXIF/GPS metadata
+stripped, never upscaled. JPEG quality 76, WebP quality 74.
+
+Regenerate with:
+
+```
+python3 tools/make_hero_photo.py
+```
+
 # Share images (Open Graph / Twitter)
 
 `media/share/` holds the social-preview images referenced by the `og:image` /
