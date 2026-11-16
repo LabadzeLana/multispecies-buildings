@@ -992,7 +992,7 @@ const T = {
 
   inhabitants:{
     dog:{ka:"ძაღლი",en:"Dog",dka:"ეზოსა და სადარბაზოს შორის მოძრავი მოსახლეობა, რომელიც შენობის ღია და დახურულ მდგომარეობებს ზამთარ-ზაფხულ ცვლის.",den:"A population that moves between courtyard and stairwell, following the building's open and closed states across the seasons."},
-    grapevine:{ka:"ვაზი",en:"Grapevine",dka:"დარგული, მერე მიტოვებული და მაინც მზარდი — ვაზი ფასადს ჩრდილავს და ნაკერებში იჭრება.",den:"Planted, then abandoned, and growing all the same — the vine shades the façade and works into its seams."},
+    grapevine:{ka:"ვაზი",en:"Grapevines",dka:"დარგული, მერე მიტოვებული და მაინც მზარდი — ვაზი ფასადს ჩრდილავს და ნაკერებში იჭრება.",den:"Planted, then abandoned, and growing all the same — the vine shades the façade and works into its seams."},
     pigeon:{ka:"მტრედი",en:"Pigeon",dka:"სახურავის, ანტენების და სავენტილაციო ჭაბურღილის მობინადრე; ბუდე ინფრასტრუქტურის ღრუშია.",den:"Resident of roof, antennas and ventilation shaft; the nest sits inside the cavity of the infrastructure."},
     rat:{ka:"ვირთხა",en:"Rat",dka:"მოძრაობს მილების გასწვრივ — იქ, სადაც შენობა ქალაქის ქსელს უერთდება.",den:"Moves along the pipes — exactly where the building joins the networks of the city."},
     mould:{ka:"ობი",en:"Mould",dka:"ნესტის ხილული ფორმა. ჩნდება იქ, სადაც გაჟონვა, თბოიზოლაცია და ვენტილაცია ერთდროულად ვერ ართმევს თავს.",den:"The visible form of damp. It appears where leakage, insulation and ventilation fail at the same point."},
@@ -1720,6 +1720,7 @@ function openView(kind, arg){
     Object.entries(dict).forEach(([k,o])=>{
       const c = el("div","card");
       if(isInh && k==="dog"){ const h = el("h3"); h.appendChild(dogLink("Dogs","dog-label")); c.appendChild(h); }
+      else if(isInh && k==="grapevine"){ const h = el("h3"); h.appendChild(vineLink(L()==="ka"?o.ka:o.en,"dog-label")); c.appendChild(h); }
       else c.appendChild(el("h3",null,L()==="ka"?o.ka:o.en));
       c.appendChild(elDogs("p",null,L()==="ka"?o.dka:o.den));
       const list = el("div","links");
@@ -1818,11 +1819,13 @@ function spaceRow(s, showState){
   const b = el("div","row");
   const t = el("a","t", L()==="ka"?s.ka:s.en); t.href = "#/space/"+s.id;
   const m = el("div","m");
-  const names = [...s.inh.map(k=>k==="dog" ? null : (L()==="ka"?T.inhabitants[k].ka:T.inhabitants[k].en)),
+  const VINE = {};   /* marker: this name is the grapevine inhabitant, rendered as a link to its story page */
+  const names = [...s.inh.map(k=>k==="dog" ? null : k==="grapevine" ? VINE : (L()==="ka"?T.inhabitants[k].ka:T.inhabitants[k].en)),
                  ...s.sen.map(k=>L()==="ka"?T.senses[k].ka:T.senses[k].en)];
   names.forEach((n,i)=>{
     if(i) m.appendChild(document.createTextNode(", "));
     if(n===null){ const a = dogLink("Dogs"); a.addEventListener("click", e=>e.stopPropagation()); m.appendChild(a); }
+    else if(n===VINE){ m.appendChild(vineLink(L()==="ka"?T.inhabitants.grapevine.ka:T.inhabitants.grapevine.en, "dog-link")); }
     else m.appendChild(document.createTextNode(n));
   });
   b.appendChild(t); b.appendChild(m);
