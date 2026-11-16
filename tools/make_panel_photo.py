@@ -39,6 +39,50 @@ JOBS = [
         "webp_quality": {480: 70, 800: 68, 1200: 64},
         "jpg_quality": {480: 66, 800: 64, 1200: 62},
     },
+    # Six panel photographs from the root "building/" folder (focal_y0 is measured after
+    # EXIF orientation is applied; "Facade .jpeg" really has a space before its extension).
+    {
+        "src": os.path.join(ROOT, "building", "Loggia.jpeg"),
+        "base": "panel-loggia-enclosed-loggias-01",
+        "focal_y0": 40,  # nearly the whole frame; keeps the rebar tops and the passage floor
+        "webp_quality": {480: 70, 800: 68, 1200: 64},
+        "jpg_quality": {480: 66, 800: 64, 1200: 62},
+    },
+    {
+        "src": os.path.join(ROOT, "building", "Courtyard.jpeg"),
+        "base": "panel-courtyard-overgrown-yard-01",
+        "focal_y0": 700,  # yard, stumps and the lower floors of the block
+        "webp_quality": {480: 70, 800: 68, 1200: 64},
+        "jpg_quality": {480: 66, 800: 64, 1200: 62},
+    },
+    {
+        "src": os.path.join(ROOT, "building", "Pipes.jpeg"),
+        "base": "panel-pipes-ground-pipe-01",
+        "focal_y0": 2050,  # the pipe along the ground and the foot of the downpipe
+        "webp_quality": {480: 70, 800: 68, 1200: 64},
+        "jpg_quality": {480: 66, 800: 64, 1200: 62},
+    },
+    {
+        "src": os.path.join(ROOT, "building", "Elevator.jpeg"),
+        "base": "panel-elevator-door-stairs-01",
+        "focal_y0": 480,  # elevator door with its call button, and the stair railing
+        "webp_quality": {480: 70, 800: 68, 1200: 64},
+        "jpg_quality": {480: 66, 800: 64, 1200: 62},
+    },
+    {
+        "src": os.path.join(ROOT, "building", "Facade .jpeg"),
+        "base": "panel-facade-vine-entrance-01",
+        "focal_y0": 1500,  # the entrance and the window above it, vine on both sides
+        "webp_quality": {480: 70, 800: 68, 1200: 64},
+        "jpg_quality": {480: 66, 800: 64, 1200: 62},
+    },
+    {
+        "src": os.path.join(ROOT, "building", "Stairwell.jpeg"),
+        "base": "panel-stairwell-entrance-landing-01",
+        "focal_y0": 680,  # open door with its notice, the cushion and the railing top
+        "webp_quality": {480: 70, 800: 68, 1200: 64},
+        "jpg_quality": {480: 66, 800: 64, 1200: 62},
+    },
 ]
 
 

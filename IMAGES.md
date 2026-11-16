@@ -37,6 +37,24 @@ under `media/`, not a subfolder, matching the panel frame's own ~1.86:1 aspect r
   edge) from `media/dogs/12.jpg` (kept in the repo; not a hidden/original-only source).
   Colour-managed from the source's embedded Display P3 profile to sRGB, all EXIF/GPS
   metadata stripped, each size under budget (480 ≈ 14 KB, 800 ≈ 37 KB, 1200 ≈ 80 KB).
+- Six panel photographs built from the root `building/` folder (originals kept on disk
+  only, the whole folder is in `.gitignore`). Each is a full-width crop to 1200x645 with a
+  chosen vertical window (`focal_y0` in the tool), never upscaled, colour-managed to sRGB,
+  all EXIF/GPS metadata stripped; captions are intentionally empty ("caption to be added"):
+  - `panel-loggia-enclosed-loggias-01-*` — Loggia panel, from `building/Loggia.jpeg`.
+  - `panel-courtyard-overgrown-yard-01-*` — Courtyard panel, from `building/Courtyard.jpeg`
+    (replaces `panel-courtyard-resting-dog-01-*`, removed as unused).
+  - `panel-pipes-ground-pipe-01-*` — Pipes panel, from `building/Pipes.jpeg`.
+  - `panel-elevator-door-stairs-01-*` — Elevator panel, from `building/Elevator.jpeg`
+    (source is only 1200 px wide, so 1200 is its native width).
+  - `panel-facade-vine-entrance-01-*` — Façade panel, from `building/Facade .jpeg` (the
+    file name really has a space before the extension).
+  - `panel-stairwell-entrance-landing-01-*` — Stairwell panel, from
+    `building/Stairwell.jpeg` (the original carried GPS coordinates, stripped here).
+  The Façade, Loggia and Stairwell panels previously used inline base64 images
+  (`IMG.facade`, `IMG.loggia`, `IMG.stairwell`), which are still in `index.html` but no
+  longer referenced.
+- No manifest exists for these flat `media/panel-*` files; this section is their record.
 
 Regenerate with:
 
