@@ -1,5 +1,5 @@
-/* Dogs page: continuous breathing ambient sound — on/off control only.
-   Scoped entirely to .amb-toggle; never touches the hero/opening's own CSS. */
+/* Continuous breathing ambient sound (Dogs story, Building) — on/off control only.
+   Scoped to .amb-toggle; never touches the hero/opening's own CSS. */
 .amb-toggle{
   position:fixed; right:max(1rem, env(safe-area-inset-right)); bottom:max(1rem, env(safe-area-inset-bottom));
   z-index:25; width:44px; height:44px; display:flex; align-items:center; justify-content:center;
@@ -15,3 +15,6 @@
 .amb-toggle[aria-pressed="false"] .amb-waves{opacity:.35}
 .amb-toggle[aria-pressed="false"] .amb-off-mark{opacity:1}
 @media (prefers-reduced-motion: reduce){ .amb-toggle{transition:opacity .2s linear} }
+/* Building page: the control sits over the right end of the fixed seasons bar, so while it is
+   shown the bar keeps that corner free and the season note never runs underneath it */
+body:not(.panel-open):has(.amb-toggle.amb-building.amb-show) .seasons{padding-right:calc(44px + 1.6rem)}

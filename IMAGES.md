@@ -325,3 +325,24 @@ Regenerate with:
 ```
 python3 tools/make_dogs_photo.py media/dogs/555.jpeg media/dogs dogs-home-doghouse-lot
 ```
+
+# Ambient audio (Dogs story, Building page)
+
+Both pages loop a "breathing" ambience through the same module, `shared/dogs-ambience.js`
+(one `createAmbience({...})` call per page at the bottom of that file); the browser only
+ever fetches and decodes the compressed files below, never a WAV.
+
+- `media/dogs/dogs-ambience.{m4a,ogg}` — Dogs story (58.5 s loop, about -26 LUFS).
+- `media/building/building-ambience.{m4a,ogg}` — Building page, from `building/building.WAV`
+  (44.8 s, 48 kHz 24-bit stereo, -40.3 LUFS; kept on disk only, the whole `building/` folder
+  is in `.gitignore`). Raised by +15 dB with a peak limiter at -3 dBFS to -26 LUFS (the Dogs
+  file's level), then its last 3 s cross-faded into its first 3 s (equal power) for a
+  seamless 41.81 s loop, trimmed to a whole number of 1024-sample AAC frames so the decoded
+  buffer has no padded silence at the loop point. AAC 112 kbit/s = 582 KB, Opus 72 kbit/s =
+  326 KB, no metadata. No manifest exists for audio; this note is its record.
+
+Regenerate with (needs numpy and ffmpeg, e.g. the binary bundled with `imageio-ffmpeg`):
+
+```
+python3 tools/make_ambience_audio.py building/building.WAV media/building/building-ambience
+```

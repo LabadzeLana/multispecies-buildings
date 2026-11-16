@@ -1,7 +1,8 @@
-/* Dogs page: continuous breathing ambient sound.
+/* Continuous breathing ambient sound, one instance per page that has one (Dogs story, Building).
    Self-contained, passive module: it only listens to hashchange/visibility/media events and never
    calls into or modifies the page's own routing, hero, or video code. No external libraries.
-   Loaded on every page via <script src>, but does nothing until the hash is exactly #/story/dogs. */
+   Loaded on every page via <script src>; each instance does nothing until its own route is shown,
+   and since a route belongs to one instance only, one ambience at most is audible at a time. */
 (function(){
   "use strict";
 
@@ -15,23 +16,22 @@
   var DUCK_OUT_S = 0.6;         /* fade-out when another sound on the page starts */
   var DUCK_IN_S = 1.5;          /* fade-back-in once that other sound stops */
 
-  /* media/dogs/dogs-ambience.{m4a,ogg}: already a seamless loop (crossfaded at the source), so a
-     plain AudioBufferSourceNode with loop=true is all that's needed here */
-  var SRC_M4A = "media/dogs/dogs-ambience.m4a";
-  var SRC_OGG = "media/dogs/dogs-ambience.ogg";
-  var SESSION_KEY = "msb.dogsAmbience.off";
-
   /* Test switch: index.html?noaudio=1#/story/dogs makes this whole module inert (no AudioContext,
      no fetch, no listeners at all) so the rest of the page can be tested with the ambience ruled
      out. Harmless to leave in permanently. */
   var NOAUDIO = /(?:^|[?&])noaudio=1(?:&|$)/.test(location.search);
 
   /* ---- route detection: passive, mirrors the page's own hash format without touching its router ---- */
-  function onDogsRoute(){
-    var h = location.hash.replace(/^#\/?/, "");
-    var parts = h.split("/");
-    return parts[0] === "story" && parts[1] === "dogs";
-  }
+  function hashParts(){ return location.hash.replace(/^#\/?/, "").split("/"); }
+
+  /* cfg: srcM4a/srcOgg (an already seamless loop, crossfaded at the source, so a plain
+     AudioBufferSourceNode with loop=true is all that's needed), sessionKey, onRoute() -> bool,
+     duckRoots (ids of the containers whose own <video>/<audio> duck the ambience), optional
+     lockClass (class on <html> while the page's opening hides the on/off control), optional
+     toggleClass (extra class on this instance's on/off control), optional
+     watchClassOf (id of an element whose class changes can change onRoute()'s answer). */
+  function createAmbience(cfg){
+  var SRC_M4A = cfg.srcM4a, SRC_OGG = cfg.srcOgg, SESSION_KEY = cfg.sessionKey;
 
   /* ---- state ---- */
   var ctx = null, unavailable = false;
@@ -142,7 +142,7 @@
   function silence(fadeSeconds, andStop){
     if (!ctx) return;
     rampGain(masterGain, 0, fadeSeconds);
-    if (andStop) setTimeout(stopSource, fadeSeconds * 1000 + 80);
+    if (andStop) setTimeout(function(){ if (!active || userOff) stopSource(); }, fadeSeconds * 1000 + 80);
   }
 
   /* ---- first-gesture unlock, only attached while actually needed ---- */
@@ -183,7 +183,7 @@
     silence(LEAVE_FADE_S, true);
     hideToggle();
   }
-  function checkRoute(){ if (onDogsRoute()) enterRoute(); else leaveRoute(); }
+  function checkRoute(){ if (cfg.onRoute()) enterRoute(); else leaveRoute(); }
 
   /* ---- tab visibility ---- */
   function onVisibility(){
@@ -217,7 +217,8 @@
     duckSources.delete(m);
     recomputeDuck();
   }
-  var viewRoot = document.getElementById("view");
+  cfg.duckRoots.forEach(function(rootId){
+  var viewRoot = document.getElementById(rootId);
   if (viewRoot && "MutationObserver" in window) {
     new MutationObserver(function(muts){
       muts.forEach(function(mu){
@@ -234,6 +235,7 @@
       });
     }).observe(viewRoot, { childList: true, subtree: true });
   }
+  });
 
   /* ---- on/off control: built once, revealed only after the opening's own lock is lifted ---- */
   var toggleBtn = null;
@@ -241,7 +243,7 @@
     if (toggleBtn) return toggleBtn;
     var b = document.createElement("button");
     b.type = "button";
-    b.className = "amb-toggle";
+    b.className = "amb-toggle" + (cfg.toggleClass ? " " + cfg.toggleClass : "");
     b.innerHTML =
       '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">' +
         '<path d="M2 7v4h3l4 3.2V3.8L5 7H2z" fill="currentColor" stroke="none"/>' +
@@ -274,21 +276,22 @@
     else if (active) tryAudible(ENTER_FADE_S);
   }
   var lockObserver = null;
+  function isLocked(){ return !!cfg.lockClass && document.documentElement.classList.contains(cfg.lockClass); }
   function showToggle(){
     buildToggle();
     /* This script tag loads before the page's own <script>, so on a fresh load the opening's
        stLock(true) (which sets html.st-locked) may not have run yet at this exact point — watch
        for the class first, then settle the initial state on the next tick, by which time the
        main script's own hashchange/init handling (same dispatch, or same parse pass) has run. */
-    if ("MutationObserver" in window && !lockObserver) {
+    if (cfg.lockClass && "MutationObserver" in window && !lockObserver) {
       lockObserver = new MutationObserver(function(){
-        toggleBtn.classList.toggle("amb-show", !document.documentElement.classList.contains("st-locked"));
+        toggleBtn.classList.toggle("amb-show", !isLocked());
       });
       lockObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     }
     setTimeout(function(){
       if (!active) return;
-      toggleBtn.classList.toggle("amb-show", !document.documentElement.classList.contains("st-locked"));
+      toggleBtn.classList.toggle("amb-show", !isLocked());
     }, 0);
   }
   function hideToggle(){
@@ -301,6 +304,35 @@
     window.addEventListener("hashchange", checkRoute);
     document.addEventListener("visibilitychange", onVisibility);
     window.addEventListener("pagehide", function(){ if (active) { silence(LEAVE_FADE_S, true); } });
+    var watched = cfg.watchClassOf && document.getElementById(cfg.watchClassOf);
+    if (watched && "MutationObserver" in window) {
+      new MutationObserver(checkRoute).observe(watched, { attributes: true, attributeFilter: ["class"] });
+    }
     checkRoute();
   }
+  }
+
+  /* Dogs story (#/story/dogs) */
+  createAmbience({
+    srcM4a: "media/dogs/dogs-ambience.m4a",
+    srcOgg: "media/dogs/dogs-ambience.ogg",
+    sessionKey: "msb.dogsAmbience.off",
+    onRoute: function(){ var p = hashParts(); return p[0] === "story" && p[1] === "dogs"; },
+    duckRoots: ["view"],
+    lockClass: "st-locked"
+  });
+
+  /* Building page (#/ and #/space/<id>), once the cover has been left (#cover carries "gone") */
+  createAmbience({
+    srcM4a: "media/building/building-ambience.m4a",
+    srcOgg: "media/building/building-ambience.ogg",
+    sessionKey: "msb.buildingAmbience.off",
+    onRoute: function(){
+      var p = hashParts(), cover = document.getElementById("cover");
+      return (p[0] === "" || p[0] === "space") && (!cover || cover.classList.contains("gone"));
+    },
+    duckRoots: ["panel"],
+    watchClassOf: "cover",
+    toggleClass: "amb-building"
+  });
 })();
