@@ -1582,7 +1582,9 @@ function openSpace(id){
   /* Grapevines and Dogs panels: subtitle intentionally omitted here (the #cap zoom-caption
      preview, shown before this panel opens, still carries it — see showCap()). */
   if(id!=="vineyard" && id!=="dogs") p.appendChild(elDogs("div","sub", s.suben));
-  p.appendChild(elDogs("p","lede-text", s.lede));
+  /* Description paragraph: shown in the Grapevines and Dogs panels only. The other spaces keep
+     their lede text in T.spaces (the #cap zoom-caption preview still shows it — see showCap()). */
+  if(id==="vineyard" || id==="dogs") p.appendChild(elDogs("p","lede-text", s.lede));
 
   if(id==="vineyard" || id==="dogs"){
     p.appendChild(el("div","eyebrow", L()==="ka"?"სრული ისტორია":"Full story"));
