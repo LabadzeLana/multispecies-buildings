@@ -204,7 +204,7 @@ python3 tools/make_vineyards_photo.py media/vineyards/5.jpg media/vineyards vine
   `.st-cartoon` CSS and its 10 generated `dogs-final-cartoon-*` layer files, all removed).
   `tools/make_cartoon.py`, the script that generated those layers, is no longer used by
   anything but is kept in `tools/` in case it's wanted again. `media/dogs/24.jpg` and
-  `media/dogs/thumb/24.jpg` (the plain photograph the cartoon used to resolve into) are
+  `media/dogs/thumb/24.jpg` (moved to `_to_delete/` on 2026-12-02, see the tidy note at the end) (the plain photograph the cartoon used to resolve into) are
   originals, not generated files, and are likewise kept in place though now unused.
 
 Regenerate with:
@@ -481,3 +481,22 @@ the stairwell photographs, the Soviet poster — built by `stImg()` in `index.ht
 queued while `html.st-locked` is set and handed to the browser when `stLock(false)` lifts it;
 from then on the browser's own lazy loading fetches each one shortly before it is scrolled
 to. Leaving the page before the opening is lifted discards the queue.
+
+# Tidy: unused web files moved to `_to_delete/` (2026-12-02)
+
+40 tracked web files that no page references and that a full browser run at 1440 and 390 px
+never requested were moved, with their relative paths, into `_to_delete/` (kept on disk, in
+`.gitignore`, no longer tracked; nothing was deleted):
+
+- Not referenced anywhere: five old `a-city-of-vineyards/index-backup-*.html` copies, the old
+  `a-city-of-vineyards/video/cutting-site.mp4` and `restoration-canopy.mp4`,
+  `media/dogs/street.m4a`, `media/dogs/thumb/{1,2,7,10,11,12}.jpg`, the replaced Grapevines
+  panel photograph `media/panel-grapevines-autumn-vine-01-{480,800,1200}.{jpg,webp}`, and the
+  old share image `og-image-drawing.png`.
+- Named only in these records: `media/dogs/thumb/24.jpg`; `media/vineyards/vineyards-2-metalwork-01`
+  and `-02` (`.jpg` and `-1200.jpg`; chapter 2 shows the `vineyards-02-photo-*` copies); and the
+  1200 px files replaced by the display-size variants: `vineyards-5-facade-vine-01…07-1200.jpg`,
+  `vineyards-7-private-vine-01…06-1200.jpg`, `vineyards-10-restored-pergola-04-1200.jpg`. Their
+  entries in `media/vineyards/manifest.json` carry a `moved_to` note.
+
+The four tracked `.DS_Store` files were untracked and `.DS_Store` added to `.gitignore`.

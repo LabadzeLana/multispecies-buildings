@@ -82,3 +82,9 @@
 /ZOOM0254_LR.WAV
 # - numbered Dogs-page originals (web copies: media/dogs/dogs-*.jpg + thumb/)
 /media/dogs/[0-9]*.jpg
+
+# unused web files moved out of the site on 2026-12-02, kept on disk for review before deleting
+/_to_delete/
+
+# macOS Finder metadata
+.DS_Store
