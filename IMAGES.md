@@ -427,3 +427,45 @@ paths changed.
 - Not loaded by the site and left as they were: the unused thumbnails
   `media/dogs/thumb/{1,2,7,10,11,12,24}.jpg` (still carry EXIF, no GPS), and the unused videos in
   `a-city-of-vineyards/video/`.
+
+# Display-size variants: Dogs street carousel and Vineyards chapters 5, 7, 10 (2026-12-02)
+
+The large 2400 px JPEGs were being downloaded for frames shown at 640–928 px. Each of these
+photographs now also has WebP + JPEG variants at the sizes it is displayed at, with 2x for
+high-density screens, built from the existing full-size web file (never upscaled; sRGB, no
+metadata; JPEG q76, WebP q74) with
+`python3 tools/make_responsive_variants.py <full.jpg> <out-stem> <widths>`:
+
+- **Dogs street carousel** (`streetCarousel` in `index.html`, `shared/filmstrip-carousel.js`),
+  widths 800/1280/1700, new descriptive stems (`stem` + `widths` on each entry):
+  `carousel/12` → `media/dogs/carousel/dogs-street-brown-dog-graffiti-*`,
+  `carousel/14` → `…/dogs-street-dog-pines-tyre-*`, `carousel/13` → `…/dogs-street-dog-underpass-*`,
+  `carousel/7` → `…/dogs-street-dog-oleander-fence-*`, `carousel/1` → `…/dogs-street-dog-block-entrance-*`,
+  `dogs-gallery-1-pine-yard` → `media/dogs/dogs-gallery-1-pine-yard-*`,
+  `dogs-gallery-1-111` → `media/dogs/dogs-gallery-1-111-*`.
+  The filmstrip now builds a `<picture>` per frame and only sets its sources once the frame
+  is near the screen (the frames in view plus about one screen-width, at least 1400 px, ahead
+  and behind — the next one or two frames); on the Dogs page nothing is fetched while the
+  opening photograph is locked. `sizes` follows the frame height in
+  `shared/filmstrip-carousel.css` × aspect ratio. The full-screen viewer still opens the
+  full-size `src` (2400 px) files; the `small` 1200 px files are kept as its fallback preview.
+- **Vineyards chapter 5** (`vineyards-5-facade-vine-01…07`, widths 800/1280/1700),
+  **chapter 7** (`vineyards-7-private-vine-01` 800/1280/1800 — its source is 1800 px wide;
+  `-02…06` 800/1280/1900, since that sequence is shown up to 928 px wide) and **chapter 10**
+  (`vineyards-10-restored-pergola-04`, 800/1280/1700): `<picture>` with a WebP `<source>` and
+  the JPEG variants on the `<img>`. Chapter 5's `sizes` now match the strip's real frame
+  widths (they were too small on phones). The full-screen viewers still open the 2400 px
+  files: chapters 5 and 10 via `data-full`, chapter 7 via the last entry of the JPEG `srcset`,
+  which is therefore kept as the full-size file. All new files are listed in
+  `media/vineyards/manifest.json`. At 1440 px on a 2x screen these 14 photographs now cost
+  about 4.4 MB instead of 16.0 MB.
+
+# Building page: zone photographs load on demand (2026-12-02)
+
+The six zone photographs (`BUILDING_ZONES`, `media/building/*.jpg`) are no longer all
+fetched when the Building page opens. A zone's photograph is fetched when its hotspot is
+hovered, focused or touched, when the camera zooms toward the zone, or — for all of them —
+when Compare is pressed; one that arrives while its zone is already open fades in instead of
+popping. The one-time first-entry teaser still plays, but only once all six have arrived.
+The files themselves are unchanged JPEGs: re-encoding them to WebP was only smaller at a
+quality that visibly softens them at the 7x zoom, so they were not converted.

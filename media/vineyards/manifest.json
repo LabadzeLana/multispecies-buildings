@@ -1,6 +1,6 @@
 {
  "note": "Web copies for a-city-of-vineyards/index.html. Credits and captions exactly as in 'Visual story of grapevine.docx'. Chapter 0 = opening background.",
- "total_bytes": 78726134,
+ "total_bytes": 98861793,
  "items": [
   {
    "chapter": 2,
@@ -262,6 +262,36 @@
      "file": "vineyards-5-facade-vine-01-1200.jpg",
      "px": "1200x900",
      "bytes": 379929
+    },
+    {
+     "file": "vineyards-5-facade-vine-01-1280.jpg",
+     "px": "1280x960",
+     "bytes": 295199
+    },
+    {
+     "file": "vineyards-5-facade-vine-01-1280.webp",
+     "px": "1280x960",
+     "bytes": 233720
+    },
+    {
+     "file": "vineyards-5-facade-vine-01-1700.jpg",
+     "px": "1700x1275",
+     "bytes": 493550
+    },
+    {
+     "file": "vineyards-5-facade-vine-01-1700.webp",
+     "px": "1700x1275",
+     "bytes": 380254
+    },
+    {
+     "file": "vineyards-5-facade-vine-01-800.jpg",
+     "px": "800x600",
+     "bytes": 121336
+    },
+    {
+     "file": "vineyards-5-facade-vine-01-800.webp",
+     "px": "800x600",
+     "bytes": 100076
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2025",
@@ -284,6 +314,36 @@
      "file": "vineyards-5-facade-vine-02-1200.jpg",
      "px": "1200x900",
      "bytes": 424543
+    },
+    {
+     "file": "vineyards-5-facade-vine-02-1280.jpg",
+     "px": "1280x960",
+     "bytes": 330933
+    },
+    {
+     "file": "vineyards-5-facade-vine-02-1280.webp",
+     "px": "1280x960",
+     "bytes": 287460
+    },
+    {
+     "file": "vineyards-5-facade-vine-02-1700.jpg",
+     "px": "1700x1275",
+     "bytes": 565023
+    },
+    {
+     "file": "vineyards-5-facade-vine-02-1700.webp",
+     "px": "1700x1275",
+     "bytes": 475768
+    },
+    {
+     "file": "vineyards-5-facade-vine-02-800.jpg",
+     "px": "800x600",
+     "bytes": 132587
+    },
+    {
+     "file": "vineyards-5-facade-vine-02-800.webp",
+     "px": "800x600",
+     "bytes": 116660
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2025",
@@ -306,6 +366,36 @@
      "file": "vineyards-5-facade-vine-03-1200.jpg",
      "px": "1200x900",
      "bytes": 309815
+    },
+    {
+     "file": "vineyards-5-facade-vine-03-1280.jpg",
+     "px": "1280x960",
+     "bytes": 232099
+    },
+    {
+     "file": "vineyards-5-facade-vine-03-1280.webp",
+     "px": "1280x960",
+     "bytes": 163110
+    },
+    {
+     "file": "vineyards-5-facade-vine-03-1700.jpg",
+     "px": "1700x1275",
+     "bytes": 369225
+    },
+    {
+     "file": "vineyards-5-facade-vine-03-1700.webp",
+     "px": "1700x1275",
+     "bytes": 237574
+    },
+    {
+     "file": "vineyards-5-facade-vine-03-800.jpg",
+     "px": "800x600",
+     "bytes": 103706
+    },
+    {
+     "file": "vineyards-5-facade-vine-03-800.webp",
+     "px": "800x600",
+     "bytes": 79062
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2025",
@@ -328,6 +418,36 @@
      "file": "vineyards-5-facade-vine-04-1200.jpg",
      "px": "1200x675",
      "bytes": 360061
+    },
+    {
+     "file": "vineyards-5-facade-vine-04-1280.jpg",
+     "px": "1280x720",
+     "bytes": 259446
+    },
+    {
+     "file": "vineyards-5-facade-vine-04-1280.webp",
+     "px": "1280x720",
+     "bytes": 218582
+    },
+    {
+     "file": "vineyards-5-facade-vine-04-1700.jpg",
+     "px": "1700x956",
+     "bytes": 425920
+    },
+    {
+     "file": "vineyards-5-facade-vine-04-1700.webp",
+     "px": "1700x956",
+     "bytes": 343568
+    },
+    {
+     "file": "vineyards-5-facade-vine-04-800.jpg",
+     "px": "800x450",
+     "bytes": 110011
+    },
+    {
+     "file": "vineyards-5-facade-vine-04-800.webp",
+     "px": "800x450",
+     "bytes": 97374
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2025",
@@ -350,6 +470,36 @@
      "file": "vineyards-5-facade-vine-05-1200.jpg",
      "px": "1200x676",
      "bytes": 217468
+    },
+    {
+     "file": "vineyards-5-facade-vine-05-1280.jpg",
+     "px": "1280x720",
+     "bytes": 163421
+    },
+    {
+     "file": "vineyards-5-facade-vine-05-1280.webp",
+     "px": "1280x720",
+     "bytes": 112378
+    },
+    {
+     "file": "vineyards-5-facade-vine-05-1700.jpg",
+     "px": "1700x956",
+     "bytes": 269851
+    },
+    {
+     "file": "vineyards-5-facade-vine-05-1700.webp",
+     "px": "1700x956",
+     "bytes": 179162
+    },
+    {
+     "file": "vineyards-5-facade-vine-05-800.jpg",
+     "px": "800x450",
+     "bytes": 71768
+    },
+    {
+     "file": "vineyards-5-facade-vine-05-800.webp",
+     "px": "800x450",
+     "bytes": 50186
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2025",
@@ -372,6 +522,36 @@
      "file": "vineyards-5-facade-vine-06-1200.jpg",
      "px": "1200x675",
      "bytes": 171583
+    },
+    {
+     "file": "vineyards-5-facade-vine-06-1280.jpg",
+     "px": "1280x720",
+     "bytes": 210756
+    },
+    {
+     "file": "vineyards-5-facade-vine-06-1280.webp",
+     "px": "1280x720",
+     "bytes": 173076
+    },
+    {
+     "file": "vineyards-5-facade-vine-06-1700.jpg",
+     "px": "1700x956",
+     "bytes": 360324
+    },
+    {
+     "file": "vineyards-5-facade-vine-06-1700.webp",
+     "px": "1700x956",
+     "bytes": 289372
+    },
+    {
+     "file": "vineyards-5-facade-vine-06-800.jpg",
+     "px": "800x450",
+     "bytes": 87516
+    },
+    {
+     "file": "vineyards-5-facade-vine-06-800.webp",
+     "px": "800x450",
+     "bytes": 72526
     }
    ],
    "credit": "",
@@ -394,6 +574,36 @@
      "file": "vineyards-5-facade-vine-07-1200.jpg",
      "px": "1200x675",
      "bytes": 94995
+    },
+    {
+     "file": "vineyards-5-facade-vine-07-1280.jpg",
+     "px": "1280x720",
+     "bytes": 116771
+    },
+    {
+     "file": "vineyards-5-facade-vine-07-1280.webp",
+     "px": "1280x720",
+     "bytes": 63552
+    },
+    {
+     "file": "vineyards-5-facade-vine-07-1700.jpg",
+     "px": "1700x956",
+     "bytes": 190782
+    },
+    {
+     "file": "vineyards-5-facade-vine-07-1700.webp",
+     "px": "1700x956",
+     "bytes": 95544
+    },
+    {
+     "file": "vineyards-5-facade-vine-07-800.jpg",
+     "px": "800x450",
+     "bytes": 53747
+    },
+    {
+     "file": "vineyards-5-facade-vine-07-800.webp",
+     "px": "800x450",
+     "bytes": 33628
     }
    ],
    "credit": "",
@@ -526,6 +736,31 @@
      "file": "vineyards-7-private-vine-01-1200.jpg",
      "px": "900x1200",
      "bytes": 325252
+    },
+    {
+     "file": "vineyards-7-private-vine-01-1280.jpg",
+     "px": "1280x1707",
+     "bytes": 386416
+    },
+    {
+     "file": "vineyards-7-private-vine-01-1280.webp",
+     "px": "1280x1707",
+     "bytes": 288520
+    },
+    {
+     "file": "vineyards-7-private-vine-01-1800.webp",
+     "px": "1800x2400",
+     "bytes": 489756
+    },
+    {
+     "file": "vineyards-7-private-vine-01-800.jpg",
+     "px": "800x1067",
+     "bytes": 162852
+    },
+    {
+     "file": "vineyards-7-private-vine-01-800.webp",
+     "px": "800x1067",
+     "bytes": 128316
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2026.",
@@ -548,6 +783,36 @@
      "file": "vineyards-7-private-vine-02-1200.jpg",
      "px": "1200x900",
      "bytes": 375194
+    },
+    {
+     "file": "vineyards-7-private-vine-02-1280.jpg",
+     "px": "1280x960",
+     "bytes": 288672
+    },
+    {
+     "file": "vineyards-7-private-vine-02-1280.webp",
+     "px": "1280x960",
+     "bytes": 227292
+    },
+    {
+     "file": "vineyards-7-private-vine-02-1900.jpg",
+     "px": "1900x1425",
+     "bytes": 580508
+    },
+    {
+     "file": "vineyards-7-private-vine-02-1900.webp",
+     "px": "1900x1425",
+     "bytes": 433028
+    },
+    {
+     "file": "vineyards-7-private-vine-02-800.jpg",
+     "px": "800x600",
+     "bytes": 121325
+    },
+    {
+     "file": "vineyards-7-private-vine-02-800.webp",
+     "px": "800x600",
+     "bytes": 99482
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2026.",
@@ -570,6 +835,36 @@
      "file": "vineyards-7-private-vine-03-1200.jpg",
      "px": "1200x900",
      "bytes": 429205
+    },
+    {
+     "file": "vineyards-7-private-vine-03-1280.jpg",
+     "px": "1280x960",
+     "bytes": 312505
+    },
+    {
+     "file": "vineyards-7-private-vine-03-1280.webp",
+     "px": "1280x960",
+     "bytes": 270320
+    },
+    {
+     "file": "vineyards-7-private-vine-03-1900.jpg",
+     "px": "1900x1425",
+     "bytes": 634766
+    },
+    {
+     "file": "vineyards-7-private-vine-03-1900.webp",
+     "px": "1900x1425",
+     "bytes": 521598
+    },
+    {
+     "file": "vineyards-7-private-vine-03-800.jpg",
+     "px": "800x600",
+     "bytes": 127463
+    },
+    {
+     "file": "vineyards-7-private-vine-03-800.webp",
+     "px": "800x600",
+     "bytes": 112558
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2026.",
@@ -592,6 +887,36 @@
      "file": "vineyards-7-private-vine-04-1200.jpg",
      "px": "1200x900",
      "bytes": 319010
+    },
+    {
+     "file": "vineyards-7-private-vine-04-1280.jpg",
+     "px": "1280x960",
+     "bytes": 242867
+    },
+    {
+     "file": "vineyards-7-private-vine-04-1280.webp",
+     "px": "1280x960",
+     "bytes": 190370
+    },
+    {
+     "file": "vineyards-7-private-vine-04-1900.jpg",
+     "px": "1900x1425",
+     "bytes": 512385
+    },
+    {
+     "file": "vineyards-7-private-vine-04-1900.webp",
+     "px": "1900x1425",
+     "bytes": 383988
+    },
+    {
+     "file": "vineyards-7-private-vine-04-800.jpg",
+     "px": "800x600",
+     "bytes": 96727
+    },
+    {
+     "file": "vineyards-7-private-vine-04-800.webp",
+     "px": "800x600",
+     "bytes": 76898
     }
    ],
    "credit": "Tamta Khalvashi’s archives. Tbilisi, Saburtalo, 2022-2026.",
@@ -614,6 +939,36 @@
      "file": "vineyards-7-private-vine-05-1200.jpg",
      "px": "1200x800",
      "bytes": 266259
+    },
+    {
+     "file": "vineyards-7-private-vine-05-1280.jpg",
+     "px": "1280x853",
+     "bytes": 178108
+    },
+    {
+     "file": "vineyards-7-private-vine-05-1280.webp",
+     "px": "1280x853",
+     "bytes": 129830
+    },
+    {
+     "file": "vineyards-7-private-vine-05-1900.jpg",
+     "px": "1900x1267",
+     "bytes": 375012
+    },
+    {
+     "file": "vineyards-7-private-vine-05-1900.webp",
+     "px": "1900x1267",
+     "bytes": 267134
+    },
+    {
+     "file": "vineyards-7-private-vine-05-800.jpg",
+     "px": "800x533",
+     "bytes": 71766
+    },
+    {
+     "file": "vineyards-7-private-vine-05-800.webp",
+     "px": "800x533",
+     "bytes": 52586
     }
    ],
    "credit": "Irakli Kochlashvili archive. Tbilisi, Sanzona and Gldani, 2023. Courtesy of the author.",
@@ -636,6 +991,36 @@
      "file": "vineyards-7-private-vine-06-1200.jpg",
      "px": "1200x800",
      "bytes": 352943
+    },
+    {
+     "file": "vineyards-7-private-vine-06-1280.jpg",
+     "px": "1280x853",
+     "bytes": 241279
+    },
+    {
+     "file": "vineyards-7-private-vine-06-1280.webp",
+     "px": "1280x853",
+     "bytes": 198334
+    },
+    {
+     "file": "vineyards-7-private-vine-06-1900.jpg",
+     "px": "1900x1267",
+     "bytes": 508275
+    },
+    {
+     "file": "vineyards-7-private-vine-06-1900.webp",
+     "px": "1900x1267",
+     "bytes": 400340
+    },
+    {
+     "file": "vineyards-7-private-vine-06-800.jpg",
+     "px": "800x533",
+     "bytes": 97473
+    },
+    {
+     "file": "vineyards-7-private-vine-06-800.webp",
+     "px": "800x533",
+     "bytes": 79102
     }
    ],
    "credit": "Irakli Kochlashvili archive. Tbilisi, Sanzona and Gldani, 2023. Courtesy of the author.",
@@ -900,6 +1285,36 @@
      "file": "vineyards-10-restored-pergola-04-1200.jpg",
      "px": "1200x900",
      "bytes": 502265
+    },
+    {
+     "file": "vineyards-10-restored-pergola-04-1280.jpg",
+     "px": "1280x960",
+     "bytes": 356370
+    },
+    {
+     "file": "vineyards-10-restored-pergola-04-1280.webp",
+     "px": "1280x960",
+     "bytes": 322132
+    },
+    {
+     "file": "vineyards-10-restored-pergola-04-1700.jpg",
+     "px": "1700x1275",
+     "bytes": 597393
+    },
+    {
+     "file": "vineyards-10-restored-pergola-04-1700.webp",
+     "px": "1700x1275",
+     "bytes": 526008
+    },
+    {
+     "file": "vineyards-10-restored-pergola-04-800.jpg",
+     "px": "800x600",
+     "bytes": 144834
+    },
+    {
+     "file": "vineyards-10-restored-pergola-04-800.webp",
+     "px": "800x600",
+     "bytes": 134468
     }
    ],
    "credit": "Darya Tsymbalyuk. Tbilisi, Vake, 2025. Courtesy of the author",

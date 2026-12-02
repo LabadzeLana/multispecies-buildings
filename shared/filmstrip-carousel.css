@@ -13,6 +13,8 @@
   -webkit-overflow-scrolling:touch;scrollbar-width:thin;overscroll-behavior-x:contain}
 .fs-track figure{margin:0;flex:0 0 auto;scroll-snap-align:center}
 .fs-ph{display:block;height:min(56vh,30rem);width:auto;max-width:none;background:var(--paper-2)}
+/* a frame with WebP/JPEG variants wraps its <img> in a <picture>; it must not add a box of its own */
+.fs-zoom picture{display:contents}
 @media (max-width:699px){ .fs-ph{height:min(48vh,22rem)} }
 .fs-strip.fs-run{height:var(--fs-h,300vh)}
 .fs-strip.fs-run .fs-sticky{position:sticky;top:var(--fs-top,0px);

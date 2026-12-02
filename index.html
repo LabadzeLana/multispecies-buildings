@@ -1212,14 +1212,16 @@ const buildingView = (function(){
     const d = el("div","zone");
     Object.assign(d.style, {left:z.x+"px", top:z.y+"px", width:z.w+"px", height:z.h+"px", backgroundPosition:z.pos});
     zonesEl.appendChild(d);
-    z.el = d; z.p = 0; z.ox = z.w/2; z.oy = z.h/2; z.ready = false;
+    z.el = d; z.p = 0; z.ox = z.w/2; z.oy = z.h/2; z.ready = false; z.rv = 0;   /* rv: 0..1 fade-in once its photograph has arrived */
   });
   /* markers (real buttons) in reading order, so Tab goes top to bottom, left to right */
   ZONES.slice().sort((a,b)=>Math.round(a.hy/50)-Math.round(b.hy/50) || a.hx-b.hx).forEach(z=>{
     const b = el("button","mk"); b.type = "button";
     b.appendChild(el("span","dot")); z.lab = el("span","lab"); b.appendChild(z.lab);
     b.addEventListener("click", e=>{ e.stopPropagation(); interacted(); open(z.id); });
-    b.addEventListener("pointerdown", e=>e.stopPropagation());
+    b.addEventListener("pointerdown", e=>{ e.stopPropagation(); loadZone(z); });
+    b.addEventListener("pointerenter", ()=>loadZone(z));
+    b.addEventListener("focus", ()=>loadZone(z));
     markersEl.appendChild(b); z.mk = b;
   });
   if(byId.facade) byId.facade.mk.classList.add("pulse");
@@ -1252,7 +1254,7 @@ const buildingView = (function(){
     const CTL = VW<700 ? 60 : 0;
     VHe = VH-CAP-CTL; S0 = Math.min(VW/1000, VHe/870)*0.94;
     if(pendingRoute !== undefined){ const p = pendingRoute; pendingRoute = undefined; apply(p, true); }
-    maybePreload(); tryTeaser(); kick();
+    tryTeaser(); kick();
   }
 
   /* ---------- state ---------- */
@@ -1291,6 +1293,7 @@ const buildingView = (function(){
         const c = 1-sm(0,0.28*Math.min(VW,VHe),Math.hypot(dx,dy));
         target = sm(0.78,0.93,f)*c;
         if(focusId===z.id && !userTouchedSince) target = 1;
+        if(!z.loading && f*c>0.72) loadZone(z);   /* zooming toward this zone: fetch its photograph just before it starts to develop (0.78); the whole-building view stays below this */
       }
       z.p += (target-z.p)*(reduce ? 1 : 0.14);
       if(Math.abs(target-z.p)<0.002) z.p = target; else busy = true;
@@ -1300,6 +1303,7 @@ const buildingView = (function(){
       z.ox += (tox-z.ox)*0.2; z.oy += (toy-z.oy)*0.2;
       if(Math.abs(tox-z.ox)>.3 || Math.abs(toy-z.oy)>.3) busy = true;
       const zel = z.el;
+      if(z.ready && z.rv<1){ z.rv += (1-z.rv)*(reduce ? 1 : 0.12); if(1-z.rv<0.003) z.rv = 1; else busy = true; zel.style.opacity = z.rv<1 ? z.rv.toFixed(3) : ""; }
       if(!z.ready){ zel.classList.remove("on"); }      /* no photograph (yet): the zone stays a drawing */
       else if(compare || introRunning){
         zel.classList.add("on"); zel.style.setProperty("--wx", (wipeX-z.x)+"px");
@@ -1342,7 +1346,7 @@ const buildingView = (function(){
     const z = byId[id]; if(!z) return;
     if(compare) setCompare(false);
     if(introRunning) introCancel = true;
-    preload();
+    loadZone(z);
     focusId = id; userTouchedSince = false;
     clickOrigin = {id, x:pt ? pt.x : z.x+z.w/2, y:pt ? pt.y : z.y+z.h/2};
     if(instant){ z.ox = clickOrigin.x-z.x; z.oy = clickOrigin.y-z.y; }
@@ -1351,7 +1355,7 @@ const buildingView = (function(){
   }
   function home(instant){ focusId = null; clickOrigin = null; userTouchedSince = true; animateTo(1,500,435, instant ? 0 : 1000); }
   function interacted(){
-    if(!userTouched){ userTouched = true; if(byId.facade) byId.facade.mk.classList.remove("pulse"); hint.classList.add("hide"); preload(); }
+    if(!userTouched){ userTouched = true; if(byId.facade) byId.facade.mk.classList.remove("pulse"); hint.classList.add("hide"); }
     if(introRunning) introCancel = true;
   }
   function userMove(){ tween = null; userTouchedSince = true; clickOrigin = null; interacted(); }
@@ -1394,6 +1398,7 @@ const buildingView = (function(){
   function placeHover(z){ hoverbox.style.left = z.x+"px"; hoverbox.style.top = z.y+"px"; hoverbox.style.width = z.w+"px"; hoverbox.style.height = z.h+"px"; }
   function setHover(z){
     if(z===hoverZone) return; hoverZone = z;
+    if(z) loadZone(z);
     if(z && !compare && z.p<0.5){ placeHover(z); hoverbox.classList.add("show"); viewer.classList.add("over"); }
     else { hoverbox.classList.remove("show"); viewer.classList.remove("over"); }
   }
@@ -1401,6 +1406,7 @@ const buildingView = (function(){
     if(e.target.closest(".ctl,.mk,#cap .back,#handle i")) return;
     try{ viewer.setPointerCapture(e.pointerId); }catch(err){}
     const p = vpt(e); ptrs.set(e.pointerId,p);
+    if(ptrs.size===1){ const hz = hit(s2wx(p.x),s2wy(p.y)); if(hz) loadZone(hz); }
     if(ptrs.size===1){ drag = {x:p.x, y:p.y, cx:cam.cx, cy:cam.cy, moved:0, t:performance.now()}; }
     else if(ptrs.size===2){ const [a,b] = [...ptrs.values()]; pinch0 = {d:Math.hypot(a.x-b.x,a.y-b.y), k:cam.k}; drag = null; }
   });
@@ -1463,7 +1469,7 @@ const buildingView = (function(){
     else ZONES.forEach(z=>z.el.classList.remove("on"));
     kick();
   }
-  cmpBtn.onclick = ()=>{ interacted(); if(!compare){ home(); wipeX = 1100; setCompare(true); slideWipe(470,1100); } else setCompare(false); };
+  cmpBtn.onclick = ()=>{ interacted(); preload(); if(!compare){ home(); wipeX = 1100; setCompare(true); slideWipe(470,1100); } else setCompare(false); };
   let wipeAnim = 0;
   function slideWipe(to,dur){
     const from = wipeX, t0 = performance.now(); cancelAnimationFrame(wipeAnim);
@@ -1481,26 +1487,22 @@ const buildingView = (function(){
   knob.addEventListener("pointerup", ()=>{ wdrag = false; });
   knob.addEventListener("pointercancel", ()=>{ wdrag = false; });
 
-  /* ---------- photographs: fetched quietly once the Building view is on screen after the cover ---------- */
-  let preloadStarted = false, photosSettled = false;
-  function preload(){
-    if(preloadStarted || !body.classList.contains("entered")) return;
-    preloadStarted = true;
-    let left = ZONES.length;
-    ZONES.forEach(z=>{
-      if(!z.photo){ settle(); return; }   /* no comparison photograph for this zone: stays a drawing */
-      const im = new Image(); im.decoding = "async";
-      im.onload = ()=>{ z.el.style.backgroundImage = 'url("' + im.src + '")'; z.ready = true; settle(); };
-      im.onerror = settle;   /* a missing photograph: this zone simply stays a drawing */
-      im.src = BUILDING_PHOTOS + z.photo;
-    });
-    function settle(){ kick(); if(--left===0){ photosSettled = true; tryTeaser(); } }
+  /* ---------- photographs: each zone's photograph is fetched only when it is about to be needed —
+     its hotspot hovered, focused or touched, the camera zooming toward it, or Compare (all of them).
+     A photograph that arrives while its zone is already open fades in (z.rv) instead of popping.
+     The one-time teaser still plays, but only once every photograph has arrived. ---------- */
+  let photosSettled = false, settledCount = 0;
+  function loadZone(z){
+    if(!z || z.loading || !body.classList.contains("entered")) return;
+    z.loading = true;
+    if(!z.photo){ settle(); return; }   /* no comparison photograph for this zone: stays a drawing */
+    const im = new Image(); im.decoding = "async";
+    im.onload = ()=>{ z.el.style.backgroundImage = 'url("' + im.src + '")'; z.ready = true; settle(); };
+    im.onerror = settle;   /* a missing photograph: this zone simply stays a drawing */
+    im.src = BUILDING_PHOTOS + z.photo;
   }
-  function maybePreload(){
-    if(preloadStarted || !VW || !body.classList.contains("entered") || body.classList.contains("view-open")) return;
-    const idle = window.requestIdleCallback || (f=>setTimeout(f,300));
-    idle(()=>preload(), {timeout:2000});
-  }
+  function settle(){ kick(); if(++settledCount===ZONES.length){ photosSettled = true; tryTeaser(); } }
+  function preload(){ ZONES.forEach(loadZone); }
 
   /* ---------- a one-time teaser: the drawing develops into reality, then returns ---------- */
   let teaserDone = reduce || /^#\/?space\//.test(location.hash);   /* never when landing on a space */
@@ -1886,19 +1888,19 @@ const DOGS_STORY = {
     title: "",
     lede: "",
     media: [
-      {type:"photo", src:"media/dogs/carousel/12.jpg", small:"media/dogs/carousel/12-1200.jpg", w:2400, h:1350, keep:[.06,0,.86,.98],
+      {type:"photo", src:"media/dogs/carousel/12.jpg", small:"media/dogs/carousel/12-1200.jpg", stem:"media/dogs/carousel/dogs-street-brown-dog-graffiti", widths:[800,1280,1700], w:2400, h:1350, keep:[.06,0,.86,.98],
        alt:"A brown dog stands on grey asphalt, seen from behind and looking to the left, in front of a pale wall. Large black letters in Georgian script are spray-painted across the wall, with fainter Georgian words written in white chalk to their left. A purple payment terminal stands at the right edge.", caption:null, credit:null},
-      {type:"photo", src:"media/dogs/carousel/14.jpg", small:"media/dogs/carousel/14-1200.jpg", w:2400, h:1800, keep:[.30,.45,.65,.85],
+      {type:"photo", src:"media/dogs/carousel/14.jpg", small:"media/dogs/carousel/14-1200.jpg", stem:"media/dogs/carousel/dogs-street-dog-pines-tyre", widths:[800,1280,1700], w:2400, h:1800, keep:[.30,.45,.65,.85],
        alt:"A black-and-white dog stands among pine trees on bare earth and grass, beside an old tyre, with an apartment block and parked cars visible through iron railings beyond.", caption:null, credit:null},
-      {type:"photo", src:"media/dogs/carousel/13.jpg", small:"media/dogs/carousel/13-1200.jpg", w:2400, h:1350, keep:[.55,.55,.97,1],
+      {type:"photo", src:"media/dogs/carousel/13.jpg", small:"media/dogs/carousel/13-1200.jpg", stem:"media/dogs/carousel/dogs-street-dog-underpass", widths:[800,1280,1700], w:2400, h:1350, keep:[.55,.55,.97,1],
        alt:"A pale dog sleeps curled against a graffiti-covered wall in a dim underpass, beside a bucket and a torn poster; parked cars and trees are visible through the opening ahead.", caption:null, credit:null},
-      {type:"photo", src:"media/dogs/carousel/7.jpg", small:"media/dogs/carousel/7-1200.jpg", w:2400, h:1800, keep:[.36,.66,.62,.84],
+      {type:"photo", src:"media/dogs/carousel/7.jpg", small:"media/dogs/carousel/7-1200.jpg", stem:"media/dogs/carousel/dogs-street-dog-oleander-fence", widths:[800,1280,1700], w:2400, h:1800, keep:[.36,.66,.62,.84],
        alt:"A black dog with white patches sleeps on the pavement in front of a pale green picket fence, under a flowering pink oleander; behind the fence are the barred windows of a building.", caption:null, credit:null},
-      {type:"photo", src:"media/dogs/dogs-gallery-1-pine-yard.jpg", small:"media/dogs/dogs-gallery-1-pine-yard-1200.jpg", w:4032, h:2268, keep:[.38,.50,.55,.72],
+      {type:"photo", src:"media/dogs/dogs-gallery-1-pine-yard.jpg", small:"media/dogs/dogs-gallery-1-pine-yard-1200.jpg", stem:"media/dogs/dogs-gallery-1-pine-yard", widths:[800,1280,1700], w:4032, h:2268, keep:[.38,.50,.55,.72],
        alt:"A black-and-white dog stands on bare earth among tall pine trees in a yard, with a tyre and other debris in the foreground, an apartment block to the left, and a street with parked cars visible through the trees at right.", caption:null, credit:null},
-      {type:"photo", src:"media/dogs/carousel/1.jpg", small:"media/dogs/carousel/1-1200.jpg", w:2400, h:1800, keep:[.16,.32,.61,.80],
+      {type:"photo", src:"media/dogs/carousel/1.jpg", small:"media/dogs/carousel/1-1200.jpg", stem:"media/dogs/carousel/dogs-street-dog-block-entrance", widths:[800,1280,1700], w:2400, h:1800, keep:[.16,.32,.61,.80],
        alt:"A worn apartment block with an open entrance at the top of a few concrete steps, a blue pipe down the wall, barred ground-floor windows, air conditioners and laundry hanging from the balconies. A black dog lies on the gravel in front. Beside the entrance, black spray paint reads \u201cThug Life\u201d, with handwriting above it: \u201cThe sun's shining through the window and it's making me think of you\u201d. Further right, over other overlapping letters that are hard to read, black spray paint reads \u201cKATO\u201d inside a circle and \u201cTHUG LiFE\u201d. A faded plate by the entrance reads \u201c\u10d9\u10dd\u10e0\u10de\u10e3\u10e1\u10d8\u201d, \u201c\u041a\u041e\u0420\u041f\u0423\u0421\u201d, the large number \u201c23\u201d, \u201c\u10d9\u10d5\u10d0\u10e0\u10e2\u10d0\u10da\u10d8\u201d, \u201c\u041a\u0412\u0410\u0420\u0422\u0410\u041b\u201d and \u201c3\u201d, with two further lines at the top too faded to read reliably.", caption:null, credit:null},
-      {type:"photo", src:"media/dogs/dogs-gallery-1-111.jpg", small:"media/dogs/dogs-gallery-1-111-1200.jpg", w:2048, h:1536,
+      {type:"photo", src:"media/dogs/dogs-gallery-1-111.jpg", small:"media/dogs/dogs-gallery-1-111-1200.jpg", stem:"media/dogs/dogs-gallery-1-111", widths:[800,1280,1700], w:2048, h:1536,
        alt:"Two dogs sleep on the tiled floor of a dim, pink-marble stairwell; one lies on its back near a flight of steps, the other curls on its side further back against the wall.", caption:null, credit:null}
     ]
   },
@@ -2572,7 +2574,9 @@ function openDogsStory(){
     const streetFs = FilmstripCarousel.createFilmstrip({
       media: D.streetCarousel.media.filter(photo),
       ariaLabel: "Eight photographs, side by side",
-      topOffset: ()=>{ const bar = $(".bar"); return (bar ? bar.offsetHeight : 52) + "px"; }
+      topOffset: ()=>{ const bar = $(".bar"); return (bar ? bar.offsetHeight : 52) + "px"; },
+      /* nothing below the locked opening photograph is visible yet: fetch no frames until it is lifted */
+      holdLoading: ()=>document.documentElement.classList.contains("st-locked")
     });
     scSec.appendChild(streetFs.el);
     v.appendChild(scSec);

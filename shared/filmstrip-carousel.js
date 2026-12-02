@@ -181,21 +181,49 @@
     const sticky = h("div","fs-sticky");
     const track = h("div","fs-track"); track.tabIndex = 0;
 
+    /* A frame with display-size variants (m.stem + m.widths: <stem>-<w>.webp/.jpg) gets a <picture>
+       whose sources are only set once the frame comes near the screen (loadNear(), below), so the
+       first view never downloads frames nobody sees yet; m.src stays the full-size file the
+       full-screen viewer zooms into. sizes mirrors the .fs-ph height in filmstrip-carousel.css
+       (min(56vh,30rem), or min(48vh,22rem) below 700px) times the frame's aspect ratio. */
+    const pending = [];
+    function setSources(fig){
+      const d = fig._defer; if(!d) return;
+      fig._defer = null;
+      if(d.source) d.source.srcset = d.webp;
+      d.img.sizes = d.sizes; d.img.srcset = d.jpg; d.img.src = d.fallback;
+    }
     const figs = media.map(function(m, i){
       const fig = document.createElement("figure");
       const b = h("button","fs-zoom"); b.type = "button"; b.setAttribute("aria-label","Open larger view");
       const img = document.createElement("img");
       img.className = "fs-ph";
-      img.src = m.small || m.src;
-      if(m.small) img.srcset = m.small + " 1200w, " + m.src + " " + Math.max(m.w, m.h) + "w";
-      img.sizes = m.sizes || "(min-width: 700px) 40rem, 80vw";
       img.width = m.w; img.height = m.h;
       img.alt = m.alt || "";
-      img.loading = "lazy"; img.decoding = "async";
-      b.appendChild(img);
+      img.decoding = "async";
+      if(m.stem && m.widths){
+        const ar = m.w / m.h;
+        const list = function(ext){ return m.widths.map(function(w){ return m.stem + "-" + w + "." + ext + " " + w + "w"; }).join(", "); };
+        const pic = document.createElement("picture");
+        const source = document.createElement("source"); source.type = "image/webp";
+        pic.appendChild(source); pic.appendChild(img); b.appendChild(pic);
+        const sz = "(min-width: 700px) " + (30 * ar).toFixed(1) + "rem, " + (22 * ar).toFixed(1) + "rem";
+        source.sizes = sz;
+        fig._defer = {source: source, img: img, webp: list("webp"), jpg: list("jpg"), sizes: sz,
+          fallback: m.stem + "-" + m.widths[Math.min(1, m.widths.length - 1)] + ".jpg"};
+        pending.push(fig);
+      } else {
+        img.src = m.small || m.src;
+        if(m.small) img.srcset = m.small + " 1200w, " + m.src + " " + Math.max(m.w, m.h) + "w";
+        img.sizes = m.sizes || "(min-width: 700px) 40rem, 80vw";
+        img.loading = "lazy";
+        b.appendChild(img);
+      }
       b.addEventListener("click", function(){
-        const list = media.map(function(x){
-          return {full:x.src, previewSrc:x.small || x.src, w:x.w, h:x.h, alt:x.alt,
+        setSources(fig);
+        const list = media.map(function(x, k){
+          const shown = figs[k] && figs[k].querySelector("img");
+          return {full:x.src, previewSrc:(shown && shown.currentSrc) || x.small || x.src, w:x.w, h:x.h, alt:x.alt,
             caption:[x.caption, x.credit].filter(Boolean).join(" · ")};
         });
         vw.open(list, i, b);
@@ -204,6 +232,19 @@
       track.appendChild(fig);
       return fig;
     });
+    /* load the frames on screen plus about one screen-width (at least 1400px, i.e. the next one or
+       two frames) ahead and behind, once the strip itself is within half a screen of the viewport */
+    function loadNear(){
+      if(!pending.length || (opts.holdLoading && opts.holdLoading())) return;
+      const r = strip.getBoundingClientRect();
+      if(r.top > innerHeight * 1.5 || r.bottom < -innerHeight * 0.5) return;
+      const vw0 = track.clientWidth || innerWidth, ahead = Math.max(vw0, 1400);
+      const x = run ? stripP() * span : track.scrollLeft;
+      for(let k = pending.length - 1; k >= 0; k--){
+        const f = pending[k], l = f.offsetLeft - x, rr = l + f.offsetWidth;
+        if(rr > -ahead && l < vw0 + ahead){ setSources(f); pending.splice(k, 1); }
+      }
+    }
     sticky.appendChild(track);
 
     const foot = h("div","fs-foot");
@@ -260,6 +301,7 @@
       if(run) track.style.transform = "translateX(" + (-p * span) + "px)";
       progI.style.width = (p * 100) + "%";
       prevBtn.disabled = p <= 0.001; nextBtn.disabled = p >= 0.999;
+      loadNear();
     }
     function stripGo(dir){
       const mid = track.clientWidth / 2, cur = stripP() * span;
@@ -317,6 +359,7 @@
     return {
       el: strip,
       relayout: stripLayout,
+      loadNear: loadNear,
       destroy: function(){
         if(moveRaf) cancelAnimationFrame(moveRaf);
         removeEventListener("scroll", onScroll);
