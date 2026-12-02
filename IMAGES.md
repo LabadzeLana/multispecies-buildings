@@ -83,8 +83,8 @@ under `media/`, not a subfolder, matching the panel frame's own ~1.86:1 aspect r
   - `panel-stairwell-entrance-landing-01-*` — Stairwell panel, from
     `building/Stairwell.jpeg` (the original carried GPS coordinates, stripped here).
   The Façade, Loggia and Stairwell panels previously used inline base64 images
-  (`IMG.facade`, `IMG.loggia`, `IMG.stairwell`), which are still in `index.html` but no
-  longer referenced.
+  (`IMG.facade`, `IMG.loggia`, `IMG.stairwell`); the whole unused `IMG` object was removed
+  from `index.html` on 2026-12-02 (still in git history).
 - No manifest exists for these flat `media/panel-*` files; this section is their record.
 
 Regenerate with:
@@ -386,9 +386,12 @@ first). Captions, credits and alt text are unchanged and stay in the same entrie
 paths changed.
 
 - **Cover photograph** — `media/cover-doorway-pullback.{webp,jpg}` (4032x3024, native size,
-  never upscaled; WebP q78 ≈ 2.6 MB, JPEG q80 ≈ 3.1 MB), built from the original
+  never upscaled; WebP q30 ≈ 1.4 MB, JPEG q80 ≈ 3.1 MB fallback), built from the original
   `2022-07-06 13.29.46-1.jpg` (iPhone file, now kept on disk only). `PULLBACK_SRC` in
-  `index.html` sets an `image-set()` (WebP, JPEG fallback). Regenerate with
+  `index.html` sets an `image-set()` (WebP, JPEG fallback), only when the cover is actually
+  shown (`window.__coverLoad()`), never on direct links to other pages. The photo is very
+  grainy: WebP q30 is visually the same as q78 at the cover's 2.6x zoom on a 2x screen;
+  reaching ~1 MB would need q15, which visibly flattens the ivy and wall. Regenerate with
   `python3 tools/make_cover_photo.py "2022-07-06 13.29.46-1.jpg" media/cover-doorway-pullback`.
   `media/share/share-main-1200x630.jpg` is still cropped from the same original.
 - **Dogs page, numbered photographs** — the numbered files `media/dogs/<n>.jpg` are
@@ -422,6 +425,5 @@ paths changed.
   `index-backup*.html` plus `index.backup.html`. Git history was not rewritten, so earlier
   commits still contain these files.
 - Not loaded by the site and left as they were: the unused thumbnails
-  `media/dogs/thumb/{1,2,7,10,11,12,24}.jpg` (still carry EXIF, no GPS), the unused inline
-  base64 images in `index.html`'s `IMG` object, and the unused videos in
+  `media/dogs/thumb/{1,2,7,10,11,12,24}.jpg` (still carry EXIF, no GPS), and the unused videos in
   `a-city-of-vineyards/video/`.

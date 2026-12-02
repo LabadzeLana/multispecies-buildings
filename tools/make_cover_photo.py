@@ -5,7 +5,8 @@ index.html) from the original camera file, which is only read, never modified.
 Native size (no resize: the cover zooms in up to 2.6x, so every pixel is used; never
 upscaled), EXIF orientation applied, colour-managed from the source's Display P3 profile to
 sRGB, all metadata stripped. Writes <out>.jpg (quality 80, progressive) and <out>.webp
-(quality 78).
+(quality 30: the photo is very grainy, and q30 keeps the leaf and wall texture sharp at the 2.6x zoom while
+halving the file; ~1 MB would need q15, which visibly flattens it).
 
 Usage:
     python3 tools/make_cover_photo.py "2022-07-06 13.29.46-1.jpg" media/cover-doorway-pullback
@@ -29,7 +30,7 @@ def make(src, out):
     else:
         im = im.convert("RGB")
     im.save(out + ".jpg", "JPEG", quality=80, optimize=True, progressive=True)
-    im.save(out + ".webp", "WEBP", quality=78, method=6)
+    im.save(out + ".webp", "WEBP", quality=30, method=6)
     for ext in (".jpg", ".webp"):
         print(out + ext, im.size, os.path.getsize(out + ext))
 
