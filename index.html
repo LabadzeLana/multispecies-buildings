@@ -1254,7 +1254,7 @@ const buildingView = (function(){
     const CTL = VW<700 ? 60 : 0;
     VHe = VH-CAP-CTL; S0 = Math.min(VW/1000, VHe/870)*0.94;
     if(pendingRoute !== undefined){ const p = pendingRoute; pendingRoute = undefined; apply(p, true); }
-    tryTeaser(); kick();
+    maybePreload(); tryTeaser(); kick();
   }
 
   /* ---------- state ---------- */
@@ -1503,6 +1503,15 @@ const buildingView = (function(){
   }
   function settle(){ kick(); if(++settledCount===ZONES.length){ photosSettled = true; tryTeaser(); } }
   function preload(){ ZONES.forEach(loadZone); }
+  /* once the drawing is on screen, fetch all six in the background while the browser is idle,
+     so the one-time teaser can play by itself as soon as they have arrived */
+  let backgroundQueued = false;
+  function maybePreload(){
+    if(backgroundQueued || !VW || !body.classList.contains("entered") || body.classList.contains("view-open")) return;
+    backgroundQueued = true;
+    const idle = window.requestIdleCallback || (f=>setTimeout(f,300));
+    requestAnimationFrame(()=>idle(()=>preload(), {timeout:2000}));
+  }
 
   /* ---------- a one-time teaser: the drawing develops into reality, then returns ---------- */
   let teaserDone = reduce || /^#\/?space\//.test(location.hash);   /* never when landing on a space */
@@ -2005,11 +2014,18 @@ function stCaption(m){
   if(m.credit){ if(m.caption) fc.appendChild(document.createTextNode(" ")); fc.appendChild(el("span","cr",m.credit)); }
   return fc;
 }
+/* gallery photos wait while the opening photograph is locked full-screen (html.st-locked):
+   their sources are queued here and set by stLock(false), after which the browser's own lazy
+   loading fetches each one shortly before it is scrolled to */
+const stHeld = [];
 function stImg(m, sizes, eager){
   const img = document.createElement("img");
-  img.src = m.src;
-  if(m.thumb) img.srcset = m.thumb + " 600w, " + m.src + " " + Math.max(m.w,m.h) + "w";
   img.sizes = sizes;
+  const setSrc = ()=>{
+    if(m.thumb) img.srcset = m.thumb + " 600w, " + m.src + " " + Math.max(m.w,m.h) + "w";
+    img.src = m.src;
+  };
+  if(!eager && document.documentElement.classList.contains("st-locked")) stHeld.push(setSrc); else setSrc();
   img.width = m.w; img.height = m.h;
   img.alt = m.alt || "";
   img.decoding = "async";
@@ -2538,6 +2554,8 @@ function stLock(on, fade){
   if(on) document.addEventListener("wheel", stLockWheel, opt);
   const bar = $(".bar");
   if(bar){ bar.classList.remove("st-bar-in"); if(!on && was && fade){ void bar.offsetWidth; bar.classList.add("st-bar-in"); } }
+  /* the opening is lifted: hand the held gallery photos to the browser's lazy loading */
+  if(!on && dogsStory.active) stHeld.splice(0).forEach(f=>f());
 }
 /* wheel outside the photograph (nothing else is visible) must not scroll a locked page either */
 function stLockWheel(e){ if(!e.target.closest || !e.target.closest(".st-hero")) e.preventDefault(); }
@@ -2755,6 +2773,7 @@ function leaveDogsStory(){
   if(!dogsStory.active) return;
   dogsStory.active = false;
   dogsStory.cleanup.splice(0).forEach(f=>{ try{ f(); }catch(e){} });
+  stHeld.length = 0;   /* leaving the page: never start the held gallery downloads */
   document.body.classList.remove("story-page","st-lock");
   stLock(false);
 }

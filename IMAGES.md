@@ -466,6 +466,18 @@ The six zone photographs (`BUILDING_ZONES`, `media/building/*.jpg`) are no longe
 fetched when the Building page opens. A zone's photograph is fetched when its hotspot is
 hovered, focused or touched, when the camera zooms toward the zone, or — for all of them —
 when Compare is pressed; one that arrives while its zone is already open fades in instead of
-popping. The one-time first-entry teaser still plays, but only once all six have arrived.
+popping. In addition, once the drawing is on screen all six are fetched in the background
+while the browser is idle (`requestIdleCallback`, 2 s fallback), so the one-time first-entry
+teaser plays by itself as soon as they have arrived, as before (it is still skipped if the
+visitor has already clicked or zoomed).
 The files themselves are unchanged JPEGs: re-encoding them to WebP was only smaller at a
 quality that visibly softens them at the 7x zoom, so they were not converted.
+
+# Dogs story page: galleries wait for the opening (2026-12-02)
+
+The 1600 px gallery photographs below the opening (Homes, Dog Gardens, the entrance notices,
+the stairwell photographs, the Soviet poster — built by `stImg()` in `index.html`, about
+5.5 MB) no longer load while the opening photograph is locked full-screen: their sources are
+queued while `html.st-locked` is set and handed to the browser when `stLock(false)` lifts it;
+from then on the browser's own lazy loading fetches each one shortly before it is scrolled
+to. Leaving the page before the opening is lifted discards the queue.
