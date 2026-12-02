@@ -377,3 +377,51 @@ Regenerate with (needs numpy and ffmpeg, e.g. the binary bundled with `imageio-f
 ```
 python3 tools/make_ambience_audio.py building/building.WAV media/building/building-ambience
 ```
+
+# Privacy pass: metadata stripped from every web file, originals untracked (2026-12-02)
+
+Every image and audio file the site loads now carries no EXIF/GPS/XMP/IPTC metadata and no
+Display P3 profile (all colour-managed to sRGB, EXIF orientation applied to the pixels
+first). Captions, credits and alt text are unchanged and stay in the same entries; only file
+paths changed.
+
+- **Cover photograph** — `media/cover-doorway-pullback.{webp,jpg}` (4032x3024, native size,
+  never upscaled; WebP q78 ≈ 2.6 MB, JPEG q80 ≈ 3.1 MB), built from the original
+  `2022-07-06 13.29.46-1.jpg` (iPhone file, now kept on disk only). `PULLBACK_SRC` in
+  `index.html` sets an `image-set()` (WebP, JPEG fallback). Regenerate with
+  `python3 tools/make_cover_photo.py "2022-07-06 13.29.46-1.jpg" media/cover-doorway-pullback`.
+  `media/share/share-main-1200x630.jpg` is still cropped from the same original.
+- **Dogs page, numbered photographs** — the numbered files `media/dogs/<n>.jpg` are
+  originals (several carried iPhone EXIF; `14.jpg` and `21.jpg` carried GPS coordinates).
+  Each one the page shows got a new web copy plus thumbnail (1600 px / 600 px long edge,
+  same pixel size as before, JPEG q72, no WebP — the page's src+thumb convention), built
+  with `tools/make_dogs_photo.py <original> media/dogs <name>`:
+  `3` → `dogs-home-red-roof-doghouse`, `4` → `dogs-stairwell-two-sleeping-dogs`,
+  `5` → `dogs-entrance-handwritten-notice`, `13` → `dogs-entrance-dog-looking-in`,
+  `14` → `dogs-stairwell-landing-mattress`, `15` → `dogs-garden-ivy-tree`,
+  `17` → `dogs-garden-fenced-yard`, `18` → `dogs-garden-three-puppies`,
+  `19` → `dogs-home-shelter-by-gate`, `20` → `dogs-home-shelter-under-tree`,
+  `21` → `dogs-home-plywood-shelter`, `22` → `dogs-home-crate-doghouses`,
+  `23` → `dogs-home-shelter-by-court`, `25` → `dogs-soviet-poster`.
+  The replaced generated thumbnails `media/dogs/thumb/<n>.jpg` for those 14 were deleted.
+  All `media/dogs/<n>.jpg` originals are now kept on disk only (`.gitignore`).
+- **Courtyard panel recording** — `media/building/courtyard-evening.m4a` (AAC 192 kbit/s,
+  48 kHz stereo, 61.5 s, ≈ 1.5 MB, made with macOS `afconvert`; no tags beyond the
+  container's own encoding dates), from the original `ZOOM0254_LR.WAV` (kept on disk only).
+  Note: the panel's caption says "9 min", but the recording is 61 s; caption left unchanged.
+- **Generated web files cleaned in place** (same names, same pixel size, the file's own JPEG
+  quantisation tables reused, so quality and file size are unchanged): `media/about/*.jpg`,
+  `media/building/{roof,loggia,apartment,facade,basement}.jpg`, `media/dogs/carousel/*.jpg`,
+  `media/dogs/hero/preview.jpg`, the deep-zoom tiles `media/dogs/hero/{0,1}/*.jpg`, and
+  `media/dogs/stairwell-poster.jpg`. Re-run with
+  `python3 tools/clean_web_image.py <file.jpg> ...` (generated web files only, never originals).
+- **No longer tracked by git** (files stay on disk, listed in `.gitignore`): the folder
+  `დალაგებული მასალა (ძაღლები)/`, `About/`, `Dogs and Buildings/`,
+  `a-city-of-vineyards/images/` (unused; five of its six photos carried GPS),
+  `ZOOM0254_LR.WAV`, `2022-07-06 13.29.46-1.jpg`, `media/dogs/<n>.jpg`, and every
+  `index-backup*.html` plus `index.backup.html`. Git history was not rewritten, so earlier
+  commits still contain these files.
+- Not loaded by the site and left as they were: the unused thumbnails
+  `media/dogs/thumb/{1,2,7,10,11,12,24}.jpg` (still carry EXIF, no GPS), the unused inline
+  base64 images in `index.html`'s `IMG` object, and the unused videos in
+  `a-city-of-vineyards/video/`.

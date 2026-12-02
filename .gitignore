@@ -65,3 +65,20 @@
 # Elevator, Courtyard, Grapevines, Pipes): kept on disk only, never committed (generated
 # web copy is the tracked building-facade-main.jpg file alongside it)
 /media/building/main.jpg
+
+# originals and backups, untracked on 2026-12-02 (files kept on disk only, never committed;
+# git history was not rewritten, so earlier commits still contain them)
+# - manual backups of index.html (git is the backup)
+/index-backup*.html
+/index.backup.html
+# - source material folders and loose originals not loaded by the site
+/დალაგებული მასალა (ძაღლები)/
+/About/
+/Dogs and Buildings/
+/a-city-of-vineyards/images/
+# - cover photo original (web copy: media/cover-doorway-pullback.{webp,jpg})
+/2022-07-06 13.29.46-1.jpg
+# - courtyard recording original (web copy: media/building/courtyard-evening.m4a)
+/ZOOM0254_LR.WAV
+# - numbered Dogs-page originals (web copies: media/dogs/dogs-*.jpg + thumb/)
+/media/dogs/[0-9]*.jpg
